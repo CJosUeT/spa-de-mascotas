@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Spa de Mascotas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-section">
+    <div class="login-box">
+      <h2>🐾 Inicio de Sesión</h2>
+      <form id="login-form">
+        <input type="text" id="usuario" placeholder="Usuario" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button type="submit">Ingresar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Navegador -->
+  <nav id="navbar" style="display:none;">
+    <ul>
+      <li><button onclick="mostrarModulo('registro')">Registro</button></li>
+      <li><button onclick="mostrarModulo('agenda')">Agenda</button></li>
+      <li><button onclick="mostrarModulo('carrito')">Carrito</button></li>
+      <li><button onclick="cerrarSesion()">Cerrar Sesión</button></li>
+    </ul>
+  </nav>
+
+  <!-- Registro -->
+  <section id="registro" class="modulo" style="display:none;">
+    <h2> Registro de Dueños y Mascotas</h2>
+    <div class="registro-layout">
+      <img src="imagenes/studio-shot-cat-and-dog-cc7iwvbxdutm03ga.jpg" alt="Decoración" class="decoracion">
+      <div>
+        <form id="form-dueno" class="formulario">
+          <h3>Dueño</h3>
+          <input type="text" placeholder="Nombre" required>
+          <input type="tel" placeholder="Teléfono" required>
+          <input type="email" placeholder="Correo" required>
+          <button type="submit">Guardar Dueño</button>
+        </form>
+        <form id="form-mascota" class="formulario">
+          <h3>Mascota</h3>
+          <input type="text" placeholder="Nombre" required>
+          <input type="text" placeholder="Especie" required>
+          <input type="text" placeholder="Raza" required>
+          <button type="submit">Guardar Mascota</button>
+        </form>
+      </div>
+      <img src="imagenes/photo-1623387641168-d9803ddd3f35.jpg" alt="Decoración" class="decoracion">
+    </div>
+  </section>
+
+<section id="agenda" class="modulo" style="display:none;">
+  <h2> Agenda de Servicios</h2>
+  <div class="agenda-layout">
+    <!-- Formulario -->
+    <form id="form-agenda" class="formulario">
+      <input type="date" id="fecha" required>
+      <input type="time" id="hora" required>
+      <input type="text" id="mascota" placeholder="Mascota" required>
+      <select id="servicio" required>
+        <option>Baño</option>
+        <option>Corte de pelo</option>
+        <option>Consulta</option>
+      </select>
+      <button type="submit">Agendar</button>
+    </form>
+    <div class="agenda-imagen">
+      <img src="imagenes/perro-en-el-pasto_2560x1440_xtrafondos.com.jpg" alt="Agenda Mascotas">
+    </div>
+  </div>
+
+  <h3>Servicios Agendados:</h3>
+  <ul id="lista-agenda"></ul>
+</section>
+
+
+  <!-- Carrito -->
+  <section id="carrito" class="modulo" style="display:none;">
+    <h2> Carrito de Compras</h2>
+    <div id="catalogo"></div>
+    <h3>Productos en Carrito:</h3>
+    <ul id="lista-carrito"></ul>
+    <p id="total">Total: $0</p>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
